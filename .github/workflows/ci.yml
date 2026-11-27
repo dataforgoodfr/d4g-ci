@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pre-commit:
+    uses: ./.github/workflows/ci-pre-commit.yml
+
+  python:
+    uses: ./.github/workflows/ci-python.yml
+    with:
+      working-directory: examples/python
+
+  node:
+    uses: ./.github/workflows/ci-node.yml
+    with:
+      working-directory: examples/node
+
+  docker:
+    uses: ./.github/workflows/ci-docker.yml
+    with:
+      context: examples/docker

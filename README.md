@@ -1,0 +1,25 @@
+# d4g-ci
+
+Les workflows GitHub Actions communs aux projets Data For Good : au lieu de recopier une CI d'un dépôt à l'autre, chaque projet appelle ces briques en quelques lignes.
+
+Les paramètres sont décrits dans les `inputs` de chaque fichier. Un exemple complet est dans [d4g-project-template](https://github.com/dataforgoodfr/d4g-project-template/tree/main/.github/workflows).
+
+```yaml
+jobs:
+  backend:
+    uses: dataforgoodfr/d4g-ci/.github/workflows/ci-python.yml@v0
+    with:
+      working-directory: backend
+
+  deploy:
+    needs: [backend]
+    if: github.event_name == 'push'
+    uses: dataforgoodfr/d4g-ci/.github/workflows/cd-clever-cloud.yml@v0
+    with:
+      environment: prod
+    secrets: inherit
+```
+
+## Clever Cloud
+
+Créer un environnement GitHub par environnement Clever (*Settings > Environments*), avec le même nom que `environment`. Dans chacun : la variable `CLEVER_APP_ID` et les secrets `CLEVER_TOKEN` et `CLEVER_SECRET`. Le `secrets: inherit` est nécessaire pour que le workflow les voie.

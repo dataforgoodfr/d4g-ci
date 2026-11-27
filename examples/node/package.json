@@ -1,0 +1,13 @@
+{
+  "name": "d4g-ci-example",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": "26"
+  },
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "build": "node --check index.js"
+  }
+}
