@@ -7,14 +7,14 @@ Les paramètres sont décrits dans les `inputs` de chaque fichier. Un exemple co
 ```yaml
 jobs:
   backend:
-    uses: dataforgoodfr/d4g-ci/.github/workflows/ci-python.yml@v0
+    uses: dataforgoodfr/d4g-ci/.github/workflows/ci-python.yml@16be6bb812aae5095ecdc73a4f201da29696aab4 # v0.1.0
     with:
       working-directory: backend
 
   deploy:
     needs: [backend]
     if: github.event_name == 'push'
-    uses: dataforgoodfr/d4g-ci/.github/workflows/cd-clever-cloud.yml@v0
+    uses: dataforgoodfr/d4g-ci/.github/workflows/cd-clever-cloud.yml@16be6bb812aae5095ecdc73a4f201da29696aab4 # v0.1.0
     with:
       environment: prod
     secrets: inherit
