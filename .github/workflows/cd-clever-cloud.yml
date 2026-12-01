@@ -7,6 +7,11 @@ on:
         description: Environnement GitHub qui contient la variable CLEVER_APP_ID et les secrets CLEVER_TOKEN et CLEVER_SECRET
         type: string
         required: true
+    secrets:
+      CLEVER_TOKEN:
+        required: true
+      CLEVER_SECRET:
+        required: true
 
 jobs:
   deploy:

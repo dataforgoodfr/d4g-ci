@@ -17,9 +17,11 @@ jobs:
     uses: dataforgoodfr/d4g-ci/.github/workflows/cd-clever-cloud.yml@16be6bb812aae5095ecdc73a4f201da29696aab4 # v0.1.0
     with:
       environment: prod
-    secrets: inherit
+    secrets:
+      CLEVER_TOKEN: ${{ secrets.CLEVER_TOKEN }}
+      CLEVER_SECRET: ${{ secrets.CLEVER_SECRET }}
 ```
 
 ## Clever Cloud
 
-Créer un environnement GitHub par environnement Clever (*Settings > Environments*), avec le même nom que `environment`. Dans chacun : la variable `CLEVER_APP_ID` et les secrets `CLEVER_TOKEN` et `CLEVER_SECRET`. Le `secrets: inherit` est nécessaire pour que le workflow les voie.
+Créer un environnement GitHub par environnement Clever (*Settings > Environments*), avec le même nom que `environment`. Dans chacun : la variable `CLEVER_APP_ID` et les secrets `CLEVER_TOKEN` et `CLEVER_SECRET`. Les secrets doivent être passés explicitement par le job appelant, comme dans l'exemple.
