@@ -25,3 +25,25 @@ jobs:
 ## Clever Cloud
 
 Créer un environnement GitHub par environnement Clever (*Settings > Environments*), avec le même nom que `environment`. Dans chacun : la variable `CLEVER_APP_ID` et les secrets `CLEVER_TOKEN` et `CLEVER_SECRET`. Les secrets doivent être passés explicitement par le job appelant, comme dans l'exemple.
+
+Pour revenir à une version précédente, Clever Cloud refuse par défaut de déployer un commit qui n'est pas un descendant de celui déjà déployé. Le job appelant passe alors `force: true`, par exemple depuis un `workflow_dispatch` lancé sur le tag de la version voulue :
+
+```yaml
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Revenir à une version précédente
+        type: boolean
+        default: false
+
+jobs:
+  deploy:
+    uses: dataforgoodfr/d4g-ci/.github/workflows/cd-clever-cloud.yml@<sha> # vX.Y.Z
+    with:
+      environment: prod
+      force: ${{ inputs.force || false }}
+    secrets:
+      CLEVER_TOKEN: ${{ secrets.CLEVER_TOKEN }}
+      CLEVER_SECRET: ${{ secrets.CLEVER_SECRET }}
+```

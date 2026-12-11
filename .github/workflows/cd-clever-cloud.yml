@@ -7,6 +7,10 @@ on:
         description: Environnement GitHub qui contient la variable CLEVER_APP_ID et les secrets CLEVER_TOKEN et CLEVER_SECRET
         type: string
         required: true
+      force:
+        description: Force le déploiement même si le commit n'est pas un descendant de celui déjà déployé (retour à une version précédente)
+        type: boolean
+        default: false
     secrets:
       CLEVER_TOKEN:
         required: true
@@ -31,6 +35,7 @@ jobs:
         with:
           appID: ${{ vars.CLEVER_APP_ID }}
           sameCommitPolicy: restart
+          force: ${{ inputs.force }}
         env:
           CLEVER_TOKEN: ${{ secrets.CLEVER_TOKEN }}
           CLEVER_SECRET: ${{ secrets.CLEVER_SECRET }}
