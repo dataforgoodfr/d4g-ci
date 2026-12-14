@@ -4,7 +4,7 @@ on:
   workflow_call:
     inputs:
       environment:
-        description: Environnement GitHub qui contient la variable CLEVER_APP_ID et les secrets CLEVER_TOKEN et CLEVER_SECRET
+        description: Environnement GitHub qui contient la variable CLEVER_APP_ID (CLEVER_TOKEN et CLEVER_SECRET sont des secrets du dépôt ou de l'organisation, voir le README)
         type: string
         required: true
       force:
